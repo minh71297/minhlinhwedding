@@ -880,3 +880,8 @@ body:not(.opened) .to-top{display:none}
 
 /* Lời nhắn hộp mừng cưới: giữ xuống dòng như nhập trong admin */
 #giftNote{white-space:pre-line;max-width:36ch;margin:0 auto}
+
+/* Nút Mừng cưới trang đầu: nhỏ gọn, chỉ chữ */
+@media (max-width:699px){
+  html.paged .hero-gift{gap:0;padding:5px 12px;font:800 .78rem var(--body);letter-spacing:.02em;border-width:1.5px;box-shadow:0 4px 10px rgba(45,26,20,.25);top:calc(58px + env(safe-area-inset-top,0px))}
+}
