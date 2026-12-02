@@ -508,7 +508,7 @@
     // Tự trượt chậm; dừng khi rê chuột, khi đang vuốt, khi không nhìn thấy album
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const tick = () => { if (!paused && inView && !document.hidden && !reduce.matches && !$("#lightbox").open && n > vis) next(); };
-    const restart = () => { clearInterval(timer); timer = setInterval(tick, 2000); };
+    const restart = () => { clearInterval(timer); timer = setInterval(tick, 4000); };
     view.parentElement.addEventListener("mouseenter", () => (paused = true));
     view.parentElement.addEventListener("mouseleave", () => (paused = false));
     new IntersectionObserver((es) => es.forEach((e) => (inView = e.isIntersecting)), { threshold: 0.3 }).observe(view);
@@ -718,16 +718,22 @@
   function setupDock() {
     const mq = window.matchMedia("(max-width: 699px)");
     const wishSec = document.getElementById("wishes-section"), giftSec = document.getElementById("gift-section");
-    const homes = [
-      { sec: giftSec, parent: giftSec.parentNode, next: giftSec.nextSibling, sheet: $("#giftSheet .sheet-body") },
-    ];
+    // Điện thoại: hộp mừng cưới là trang cuối cùng (ngay trước lời cảm ơn)
+    const home = { parent: giftSec.parentNode, next: giftSec.nextSibling }, footer = $(".footer");
     const place = () => {
-      homes.forEach((h) => mq.matches ? h.sheet.append(h.sec) : h.parent.insertBefore(h.sec, h.next));
-      if (!mq.matches) document.querySelectorAll("dialog.sheet[open]").forEach((d) => d.close());
+      if (mq.matches) footer.parentNode.insertBefore(giftSec, footer);
+      else home.parent.insertBefore(giftSec, home.next);
+      document.querySelectorAll("dialog.sheet[open]").forEach((d) => d.close());
       buildDots();
     };
+    const toGift = () => {
+      if (pager.on) { const i = pager.slides.indexOf(giftSec); if (i >= 0) goTo(i); }
+      else giftSec.scrollIntoView({ behavior: "smooth" });
+    };
     $("#mGift").hidden = giftSec.hidden;
-    $("#mGift").onclick = () => $("#giftSheet").showModal();
+    $("#heroGift").hidden = giftSec.hidden;
+    $("#mGift").onclick = toGift;
+    $("#heroGift").onclick = toGift;
     document.querySelectorAll("dialog.sheet").forEach((d) => {
       d.querySelector("[data-close-sheet]").onclick = () => d.close();
       d.addEventListener("click", (e) => { if (e.target === d) d.close(); });

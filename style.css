@@ -860,3 +860,20 @@ body:not(.opened) .to-top{display:none}
   html.paged .car-slide{aspect-ratio:auto;height:calc(100vh - var(--reserve) - 170px);height:calc(100svh - var(--reserve) - 170px);max-height:460px}
   html.paged #album-section h2{margin-bottom:14px}
 }
+
+/* Nút "Mừng cưới" trên trang đầu (điện thoại) */
+.hero-gift{display:none}
+@media (max-width:699px){
+  html.paged .hero-gift{
+    display:inline-flex;align-items:center;gap:7px;position:absolute;z-index:2;left:50%;transform:translateX(-50%);
+    top:calc(62px + env(safe-area-inset-top,0px));padding:8px 16px;border-radius:999px;cursor:pointer;
+    background:var(--berry);color:#fff;font:800 .9rem var(--body);border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 6px 16px rgba(45,26,20,.3);animation:giftNudge 2.4s ease-in-out infinite;
+  }
+  html.paged .hero-gift[hidden]{display:none}
+  html.paged .hero-gift:active{transform:translateX(-50%) scale(.96)}
+  /* sticker nổi xuống thấp hơn để không đè nút */
+  .float-sticker{top:calc(110px + env(safe-area-inset-top,0px))}
+}
+@keyframes giftNudge{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){ .hero-gift{animation:none!important} }
