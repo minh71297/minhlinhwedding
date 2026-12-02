@@ -24,7 +24,7 @@ window.WEDDING_DEFAULTS = {
   ],
   gift: {
     enabled: true,
-    note: "Sự hiện diện của bạn là món quà ý nghĩa nhất. Nếu không thể đến, bạn có thể gửi lời chúc qua đây.",
+    note: "Nếu có thể, bạn hãy tới tham dự Đám cưới, chung vui và Mừng cưới trực tiếp cho chúng mình nha ^^. Cảm ơn bạn rất nhiều!\nNếu không thể đến, bạn hãy Mừng cưới qua đây",
     groom: { label: "Mừng cưới chú rể", bank: "", account: "", owner: "", qr: "" },
     bride: { label: "Mừng cưới cô dâu", bank: "", account: "", owner: "", qr: "" }
   },

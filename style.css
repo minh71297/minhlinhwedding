@@ -877,3 +877,6 @@ body:not(.opened) .to-top{display:none}
 }
 @keyframes giftNudge{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){ .hero-gift{animation:none!important} }
+
+/* Lời nhắn hộp mừng cưới: giữ xuống dòng như nhập trong admin */
+#giftNote{white-space:pre-line;max-width:36ch;margin:0 auto}
